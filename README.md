@@ -6,7 +6,7 @@
 
 | 插件 | 路径 | 作用 |
 |------|------|------|
-| （规划中）zcode-workspace-env | `plugins/zcode-workspace-env` | 桌面版会话按 workspace 注入 `.env`：PreToolUse 钩子改写 Bash 命令补加载前缀，补齐桌面版与 CLI 形态的环境变量差异 |
+| zcode-workspace-env（开发中：实现+单测+冒烟已过，待装机实测） | `plugins/zcode-workspace-env` | 桌面版会话按 workspace 注入 `.env`：PreToolUse 钩子改写 Bash 命令补加载前缀，补齐桌面版与 CLI 形态的环境变量差异 |
 
 ## 私有插件 / 第三方
 

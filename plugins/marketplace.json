@@ -1,0 +1,15 @@
+{
+  "name": "dev-zcode-harness-101",
+  "plugins": [
+    {
+      "name": "zcode-workspace-env",
+      "source": "./zcode-workspace-env",
+      "version": "0.1.0",
+      "description": "Desktop sessions inject workspace .env into Bash commands via a PreToolUse hook (nearest .env upward, no override).",
+      "displayName": "ZCode workspace-env",
+      "displayName_i18n": { "zh-CN": "ZCode 工作区环境变量" },
+      "description_i18n": { "zh-CN": "桌面版会话按 workspace 注入 .env：PreToolUse 钩子给 Bash 命令补加载前缀（向上找最近 .env，已有值优先），对齐 CLI 形态原生行为。" },
+      "category": "developer-tools"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "zcode-workspace-env",
+  "version": "0.1.0",
+  "description": "Desktop sessions inject workspace .env into Bash commands: PreToolUse hook prepends a loader (nearest .env upward, no override), matching the CLI's native behavior.",
+  "author": { "name": "Momojie-S" },
+  "license": "MIT",
+  "hooks": "hooks/hooks.json"
+}
