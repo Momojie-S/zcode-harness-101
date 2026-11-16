@@ -1,0 +1,17 @@
+# zcode-harness-101
+
+个人 ZCode（智谱官方 harness）插件开发集。插件以普通目录存放在 `plugins/` 下，本地开发市场安装；发布时再拆独立仓。
+
+## 插件目录
+
+| 插件 | 路径 | 作用 |
+|------|------|------|
+| （规划中）zcode-workspace-env | `plugins/zcode-workspace-env` | 桌面版会话按 workspace 注入 `.env`：PreToolUse 钩子改写 Bash 命令补加载前缀，补齐桌面版与 CLI 形态的环境变量差异 |
+
+## 私有插件 / 第三方
+
+（暂无，目录占位：`plugins/private/`、`plugins/third-party/`）
+
+## 使用心得笔记
+
+（暂无——`docs/official-usage/` 待首篇；调研笔记在 `docs/research/`）

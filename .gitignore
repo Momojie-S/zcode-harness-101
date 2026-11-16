@@ -1,0 +1,24 @@
+# 依赖与产物
+node_modules/
+lib/
+dist/
+*.tsbuildinfo
+
+# 个人配置（agent 个人指令不提交；AGENTS.md 是项目级指令，要提交）
+.agents/
+AGENTS.local.md
+
+# 系统
+.DS_Store
+Thumbs.db
+.debug/
+
+# ZCode 运行时产物（项目级 skill 豁免）
+.zcode/*
+!.zcode/skills/
+
+# 本地凭据（ZCode CLI 形态自动加载；绝不入库）
+.env
+
+# 临时文件
+.temp/
