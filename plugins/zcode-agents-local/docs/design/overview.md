@@ -45,6 +45,8 @@ workspace 的 `AGENTS.local.md`（个人指令，gitignore 不提交）在会话
 已过（本机，无需装插件）：
 - 单元测试 9 项（`node test-agents-local.mjs`）：放行（空 stdin/坏 JSON/无文件/空白文件）、命中注入、子目录向上、cwd 回落、超长截断、BOM-CRLF、脚本入口端到端
 
-待验证（装机）：
-- CLI 装机 `[enabled]` → 桌面版**新开**会话（本仓有真实 AGENTS.local.md），确认模型收到文件内容；日志 `~/.zcode/cli/log/` 有 SessionStart 钩子 fired 记录
-- 反例：无 AGENTS.local.md 的 workspace 新开会话，无注入、日志无报错
+已过（2026-11-19 桌面版装机实测）：
+- CLI 装机 `[enabled]`，桌面版**新开**会话（本仓，有真实 AGENTS.local.md），模型能复述文件内容——注入生效
+
+待验证（可选，低风险）：
+- 反例：无 AGENTS.local.md 的 workspace 新开会话应无注入、日志无报错（脚本放行路径单测已覆盖）
