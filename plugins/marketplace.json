@@ -10,6 +10,16 @@
       "displayName_i18n": { "zh-CN": "ZCode 工作区环境变量" },
       "description_i18n": { "zh-CN": "桌面版会话按 workspace 注入 .env：PreToolUse 钩子给 Bash 命令补加载前缀（向上找最近 .env，已有值优先），对齐 CLI 形态原生行为。" },
       "category": "developer-tools"
+    },
+    {
+      "name": "zcode-agents-local",
+      "source": "./zcode-agents-local",
+      "version": "0.1.0",
+      "description": "Inject workspace AGENTS.local.md into session context via a SessionStart hook (upward search, like native AGENTS.md).",
+      "displayName": "ZCode agents-local",
+      "displayName_i18n": { "zh-CN": "ZCode 个人指令注入" },
+      "description_i18n": { "zh-CN": "会话启动时把 workspace 的 AGENTS.local.md（个人指令，gitignore 不提交）注入模型上下文：SessionStart 钩子读文件（向上搜索到项目根），经 additionalContext 注入。" },
+      "category": "developer-tools"
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "name": "zcode-agents-local",
+  "version": "0.1.0",
+  "description": "Inject workspace AGENTS.local.md into session context: a SessionStart hook emits the gitignored personal instruction file (upward search, like native AGENTS.md) as additionalContext.",
+  "author": { "name": "Momojie-S" },
+  "license": "MIT",
+  "hooks": "hooks/hooks.json"
+}
