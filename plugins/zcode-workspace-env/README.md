@@ -13,7 +13,7 @@ workspace 根放 `.env`（`KEY=VALUE` 一行一个，`#` 注释）→ 会话里 
 
 ## 安装
 
-插件市场 → 添加 → 粘贴本仓 `plugins/` 目录（本地开发市场）→ Personal → dev-zcode-harness-101 → zcode-workspace-env → Install。
+插件市场 → 添加 → 粘贴本仓 `plugins/` 目录（本地开发市场）→ Personal → dev-zcode-harness-101 → zcode-workspace-env → Install。命令行等价：`zcode plugins marketplace add <本仓 plugins 目录>` → `zcode plugins install zcode-workspace-env@dev-zcode-harness-101`。装/改后需新开会话生效。
 
 ## 配置
 
