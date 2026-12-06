@@ -43,7 +43,7 @@ MCP server 在 initialize 握手时可以声明 `instructions`（server 级提�
 - **D1 v1 只收用户级 + workspace 级**：插件携带的 server（documents/image-search 等官方插件捆绑的）不收集——官方插件基本不写 instructions，而收集要扫全部已装插件的 cache 目录，成本高收益低，还会拖慢会话启动。将来要扩再做。
 - **D2 不做握手缓存**：每次 SessionStart（含 resume/compact）都重新握手。代价是每次启动多 1~5 秒（取决于最慢的 server）；换来 instructions 始终新鲜、实现零状态。缓存（按配置 hash 键 + TTL）记入未来工作。
 - **D3 手写 JSON-RPC，不引 MCP SDK**：握手只差一条 initialize 请求，node 内建 spawn/fetch 就够，插件目录保持零依赖（不背 node_modules）。SSE 形态响应按 `data:` 行兜底解析。
-- **D4 windows spawn 走 shell:true + 自拼命令行**：`npx` 等命令在 windows 是 `.cmd`，node 出于安全不允许无 shell 直接 spawn（CVE-2024-27980 后）；拼参数时对安全集（字母数字与 `-_.\:[]`）之外的字符整体加双引号——无引号圆括号会让 cmd 解析崩掉（单测抓过：`node -e setTimeout(()=>{},60000)` 裸拼 exit 1）。杀进程树用 `taskkill /T`（shell 链下直接 kill 只杀得到 shell）。unix 走原生 spawn（execvp 搜 PATH）+ SIGKILL。
+- **D4 windows spawn 走 shell:true + 自拼命令行**：`npx` 等命令在 windows 是 `.cmd`，node 出于安全不允许无 shell 直接 spawn（CVE-2024-27980 后）。引号策略两轮迭代后定型：**只对 cmd 真会解析坏的字符加双引号**（空格/引号/圆括号/`&|<>^`）——第一版「安全集之外全加」把 `=`、`/`、`@` 也包了，引号经 `npx.cmd` 批处理转发链被重组，把 `--browserUrl=... --flag2 --flag3` 三个参数吸成一个（server 报 not valid URL，实测踩过）；无引号圆括号则会让 cmd 解析崩掉（`node -e setTimeout(()=>{},60000)` 裸拼 exit 1，单测盯着）。杀进程树用 `taskkill /T`（shell 链下直接 kill 只杀得到 shell）。unix 走原生 spawn（execvp 搜 PATH）+ SIGKILL。
 - **D5 失败静默跳过**：单 server 超时/起不来/无 instructions 都不进注入、不报错（`onError: allow` + 脚本全路径兜底输出 `{}`），绝不阻塞会话启动。排障开 `ZCODE_MCP_INSTRUCTIONS_DEBUG=1` 看 stderr（进 `~/.zcode/cli/log/`）。
 - **D6 与 ZCode 自有连接并存**：钩子与 server 之间是独立的第二条连接，拿到 instructions 即杀进程。stdio 型 server 会被同时起两个实例（ZCode 一个、钩子一个）；纯读型 server 无影响，有全局副作用的 server 需留意（边界项）。
 - **D7 注入 JSON 而非裸 stdout**：ZCode 对裸 stdout 不注入（bundle 核实，与 Claude Code 不同）；输出 schema 严格（多余键校验失败），只发 `hookSpecificOutput.additionalContext` 公认字段；单条上限 24,000 字符（ZCode 端 `boc=24e3`）先自截断加显式标记。
@@ -51,7 +51,8 @@ MCP server 在 initialize 握手时可以声明 `instructions`（server 级提�
 ## 实测记录（2026-12-06，本机）
 
 - momoyu-soul（http 型，`http://127.0.0.1:21011/mcp/agent`）：握手成功，**instructions 真实拿到并注入**——即 ZCode 本体收下但丢弃的那份内容
-- chrome-devtools（stdio 型，`cmd /c npx -y chrome-devtools-mcp@1.14.0`）：握手 4 秒完成（npx 链），instructions 为 null（该 server 未写）——超时跳过路径与「握手成功但无内容」路径都真实验证过
+- chrome-devtools（stdio 型，`cmd /c npx -y chrome-devtools-mcp@1.14.0`）：握手 3~4 秒完成（npx 解析链 + 起进程 + 连 CDP 的启动开销），instructions 为 null（该 server 未写）——链路修复（D4 引号策略第二版）后实测，v0.1.1
+- workspace 级作用域真实探针：临时目录 `.zcode/config.json` 配 workspace 级 server，钩子以该目录为 cwd 收集成功，与用户级 server 并存注入
 
 ## 边界与限制
 

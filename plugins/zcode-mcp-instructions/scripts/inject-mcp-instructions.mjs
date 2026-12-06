@@ -176,10 +176,12 @@ function killTree(child) {
   }
 }
 
-// windows shell:true 拼接时 node 不自动加引号;cmd 对括号/空格/引号等元字符敏感,
-// 参数里出现安全集(字母数字与 -_.\:[])之外的字符就整体加双引号
+// windows shell:true 拼接时 node 不自动加引号。引号只用于 cmd 真会解析坏的字符:
+// 空格/引号(参数切分)、圆括号、&|<>^(命令与重定向元字符);
+// =:@/, 这些 cmd 按字面量放行,不能加引号——引号经 npx.cmd 等批处理转发链会被重组,
+// 把多个参数吸成一个(实测踩过:--browserUrl=... 加引号后 server 报 not valid URL)
 function quoteWinArg(a) {
-  return /[^A-Za-z0-9_.\-\\:\[\]]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a;
+  return /[\s"&()<>|^]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a;
 }
 
 // 从 stdout 行缓冲里找 id 匹配的 initialize 响应,取 result.instructions

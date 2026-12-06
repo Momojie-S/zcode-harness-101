@@ -24,7 +24,7 @@
     {
       "name": "zcode-mcp-instructions",
       "source": "./zcode-mcp-instructions",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Inject MCP server instructions into session context: a SessionStart hook handshakes with user/workspace scoped MCP servers, collects the instructions field ZCode itself never reads, and emits it as additionalContext.",
       "displayName": "ZCode MCP instructions",
       "displayName_i18n": { "zh-CN": "ZCode MCP 提示词注入" },
