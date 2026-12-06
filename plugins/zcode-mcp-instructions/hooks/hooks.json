@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/inject-mcp-instructions.mjs\"",
+            "timeoutMs": 20000,
+            "onError": "allow"
+          }
+        ]
+      }
+    ]
+  }
+}

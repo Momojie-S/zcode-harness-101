@@ -8,6 +8,7 @@
 |------|------|------|
 | zcode-workspace-env（开发中：实现+单测+冒烟已过，待装机实测） | `plugins/zcode-workspace-env` | 桌面版会话按 workspace 注入 `.env`：PreToolUse 钩子改写 Bash 命令补加载前缀，补齐桌面版与 CLI 形态的环境变量差异 |
 | zcode-agents-local（可用：2026-11-19 桌面版装机实测通过） | `plugins/zcode-agents-local` | 会话启动时把 workspace 的 `AGENTS.local.md`（个人指令，gitignore 不提交）注入模型上下文：SessionStart 钩子读文件经 `additionalContext` 注入，补齐原生不加载该文件的缺口 |
+| zcode-mcp-instructions（可用：2026-12-06 桌面版装机实测通过） | `plugins/zcode-mcp-instructions` | 会话启动时与用户级/workspace 级的 MCP server 握手，收集 ZCode 本体不读取的 `instructions` 字段（server 级提示词）经 `additionalContext` 注入，补齐 server 写了白写的缺口 |
 
 ## 私有插件 / 第三方
 

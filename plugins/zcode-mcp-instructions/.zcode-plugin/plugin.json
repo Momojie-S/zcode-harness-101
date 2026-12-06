@@ -1,0 +1,8 @@
+{
+  "name": "zcode-mcp-instructions",
+  "version": "0.1.0",
+  "description": "Inject MCP server instructions into session context: a SessionStart hook handshakes with user/workspace scoped MCP servers, collects the instructions field ZCode itself never reads, and emits it as additionalContext.",
+  "author": { "name": "Momojie-S" },
+  "license": "MIT",
+  "hooks": "hooks/hooks.json"
+}
