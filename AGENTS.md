@@ -50,7 +50,7 @@ ZCode 插件 = 一个目录 + `.zcode-plugin/plugin.json` 清单（兼容识别 
 
 1. 在 `plugins/<name>/` 写源码与清单；插件内文档分层：README 面向使用者，原理/取舍放插件目录 `docs/design/`（README 不写原理，文末链接指向 design 文档——两处重复维护必漂移，DSH 仓有教训）
 2. 首个插件落地时建 `plugins/marketplace.json`（本地开发市场：条目用相对 `source` 路径，市场名 `dev-` 前缀）
-3. 安装/更新走 UI：**插件市场 → 添加 → 粘贴本仓 `plugins` 目录** → 安装/刷新更新；管理入口 Settings → Plugins（安装副本在 `~/.zcode/cli/plugins/cache/`）
+3. 安装/更新：UI（**插件市场 → 添加 → 粘贴本仓 `plugins` 目录** → 安装/刷新更新；管理入口 Settings → Plugins）或 CLI（2026-11-16 实测可用：`node <捆绑 zcode.cjs> plugins marketplace add <本仓 plugins 目录>`、`plugins install <名>@<市场>`、`uninstall|enable|disable|update`）；安装副本在 `~/.zcode/cli/plugins/cache/`。**已开的会话不热加载插件钩子，装/改后要新会话才生效**
 4. 改代码后 **bump 版本 + 市场刷新重装**才生效——cache 安装副本不跟踪源码，没有热加载
 5. 冒烟：桌面会话直接试；或 headless（`zcode.cjs -p`）跑探针——headless 需 API key 型 provider 覆盖配置（账号型 provider 起不来），机制与现成覆盖配置见 `D:\code\workspace\momojie-assistant\ops\home\zcode\zcode.md` §3/§4
 6. 排障：zcode-guide 官方插件的 `diagnosing-*` 系列 skill（会话内可用）；日志在 `~/.zcode/cli/log/`
@@ -68,4 +68,4 @@ ZCode 插件 = 一个目录 + `.zcode-plugin/plugin.json` 清单（兼容识别 
 
 ## 4. git 纪律
 
-沿用全局指令的 git/gh 规范（双账户、commit 信息精简、并行期逐文件点名 add、commit 前核对 staged 集合）。本仓 remote 归属账户待建仓时定，定后补记在此。
+沿用全局指令的 git/gh 规范（双账户、commit 信息精简、并行期逐文件点名 add、commit 前核对 staged 集合）。本仓归属 **Momojie-S**（2026-11-16 定）：local git 身份 `Momojie-S <momojie-s@outlook.com>`，GH_TOKEN 已写入本仓 `.env`（从 momojie-home 的 `.env` 经 gh API 验证身份后复制）。已建公开仓 https://github.com/Momojie-S/zcode-harness-101 ，remote `origin` 走 `github-momojie` host（SSH push/pull，与 gh token 无关）；建仓前已按 §2.4 做过全历史敏感扫描（通过）。
