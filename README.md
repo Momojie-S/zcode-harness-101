@@ -12,7 +12,11 @@
 
 ## 私有插件 / 第三方
 
-（暂无，目录占位：`plugins/private/`、`plugins/third-party/`）
+| 插件 | 路径 | 作用 |
+|------|------|------|
+| zcode-workbench-bridge（可用：2026-12-08 桌面版装机通过） | `plugins/private/zcode-workbench-bridge` | 把 ZCode 桌面版会话接进本机「统一工作台」（`127.0.0.1:21012`）：SessionStart / UserPromptSubmit / Stop 三个钩子上报忙闲，会话启动时拉待办通知并注入自己的会话标识，同时带上工作台 MCP 工具。额度中断（1308）的自动续跑由中枢侧写 `automations` 表完成，不经过本插件 |
+
+私有插件同样走本地开发市场安装（`marketplace.json` 里已登记，`source` 指向 `./private/<插件>`）。
 
 ## 使用心得笔记
 

@@ -1,0 +1,19 @@
+{
+  "name": "zcode-workbench-bridge",
+  "version": "0.1.0",
+  "description": "Report ZCode desktop sessions to the local agent-workbench hub (busy/idle, desktop occupancy) and inject pending workbench notices at session start.",
+  "description_i18n": {
+    "en": "Bridge ZCode desktop sessions to the local unified workbench: report busy/idle through hooks, pull pending notices at session start, and expose workbench MCP tools.",
+    "zh-CN": "把 ZCode 桌面版会话接进本机统一工作台：用钩子上报忙闲、会话启动时拉取待办通知，并提供工作台 MCP 工具。"
+  },
+  "author": { "name": "Momojie-S" },
+  "license": "MIT",
+  "hooks": "hooks/hooks.json",
+  "mcpServers": {
+    "workbench": {
+      "type": "http",
+      "url": "http://127.0.0.1:21012/mcp/agent?host=zcode",
+      "timeoutMs": 15000
+    }
+  }
+}
