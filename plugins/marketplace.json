@@ -34,11 +34,11 @@
     {
       "name": "zcode-workbench-bridge",
       "source": "./private/zcode-workbench-bridge",
-      "version": "0.1.0",
-      "description": "Bridge ZCode desktop sessions to the local unified workbench hub: report busy/idle via hooks, pull pending notices at session start, expose workbench MCP tools.",
+      "version": "0.2.9",
+      "description": "Bridge ZCode desktop sessions to the local unified workbench hub: report busy/idle via hooks, pull pending notices at session start, and provide the workbench tools from inside the plugin.",
       "displayName": "ZCode workbench bridge",
       "displayName_i18n": { "zh-CN": "ZCode 统一工作台桥接" },
-      "description_i18n": { "zh-CN": "把 ZCode 桌面版会话接进本机统一工作台（127.0.0.1:21012）：钩子上报忙闲、会话启动时拉取待办通知并注入会话标识，同时带上工作台 MCP 工具。本机专用，私有插件。" },
+      "description_i18n": { "zh-CN": "把 ZCode 桌面版会话接进本机统一工作台（127.0.0.1:21012）：钩子上报忙闲、会话启动时拉取待办通知，并由插件自己提供工作台工具。本机专用，私有插件。" },
       "category": "developer-tools"
     }
   ]

@@ -6,6 +6,9 @@
 //   node report.mjs prompt          UserPromptSubmit：标记 running
 //   node report.mjs stop            Stop：标记 idle
 //
+// 同目录另有两个脚本，合起来是插件自带的工具层：inject-session.mjs（调用前钩子，往工具参数里塞会话标识）、
+// workbench-tools.mjs（向会话提供五个工作台工具的本地服务）。
+//
 // 契约（bundle 核实 2026-12-08，zcode.cjs）：
 //   stdin  {"hookEventName","sessionId","cwd","source",…} 是小写驼峰副本
 //          （主进程把事件对象整体 spread 进 payload，另外还带 snake_case 的 hook_event_name / session_id）
@@ -30,7 +33,7 @@ function debug(msg) {
 
 // ---------- stdin ----------
 
-function readStdin() {
+export function readStdin() {
   return new Promise((resolve) => {
     let raw = "";
     let settled = false;
@@ -118,14 +121,14 @@ async function pollInstructions(sessionId) {
   return list.filter((i) => i !== null && typeof i === "object" && typeof i.message === "string");
 }
 
-/** 拼出会话启动时注入的那段说明（含自己的会话标识，工具调用要带上）。 */
-export function buildAdditionalContext(sessionId, instructions) {
+/**
+ * 拼出会话启动时注入的那段说明。不用告诉模型自己的会话标识：工具由插件自带，
+ * 调用前钩子（inject-session.mjs）会把标识塞进参数。
+ */
+export function buildAdditionalContext(instructions) {
   const lines = [
-    "[本机统一工作台] 你在工作台里的会话标识是 " + sessionId + "。",
-    "需要独占电脑桌面（鼠标键盘、前台窗口、游戏画面）前，先调 workbench_claim_desktop，并在参数里带上 session_id=\"" +
-      sessionId +
-      "\"；用完调 workbench_release 释放。",
-    "桌面被别人占着就调 workbench_queue 排队；想看全局谁在用什么，调 workbench_status。",
+    "[本机统一工作台] 需要独占电脑桌面（鼠标键盘、前台窗口、游戏画面）前，先调 workbench_claim_desktop 登记；用完调 workbench_release 释放。",
+    "桌面被别人占着就调 workbench_queue 排队；想看全局谁在用什么，调 workbench_status。这些工具不用填会话标识。",
   ];
   if (instructions.length > 0) {
     lines.push("", "以下是工作台给你的待办通知：");
@@ -165,7 +168,11 @@ async function main() {
 
   // 中枢不在线时不要往上下文里塞没用的提示
   if (!reported) return {};
-  if (MODE !== "session-start") return {};
+  // 会话启动时拉一次待办；你发消息时也拉一次——ZCode 平时没有别的时机把通知送进会话，
+  // 只在启动时拉的话，「占用时间到了」这类提醒要等它下次启动或压缩才能看到。
+  // 只发提示（additionalContext），不改用户发的消息本身。
+  const fromSessionStart = MODE === "session-start";
+  if (MODE !== "session-start" && MODE !== "prompt") return {};
 
   let instructions = [];
   try {
@@ -173,10 +180,22 @@ async function main() {
   } catch (error) {
     debug(`取通知失败：${error instanceof Error ? error.message : String(error)}`);
   }
+  if (!fromSessionStart) {
+    // 你发消息时的注入：只放待办通知本身，不重复那段使用规矩
+    if (instructions.length === 0) return {};
+    return {
+      hookSpecificOutput: {
+        hookEventName: "UserPromptSubmit",
+        additionalContext:
+          "以下是工作台给你的待办通知：\n" +
+          instructions.map((i) => "- " + i.message.replace(/\s*\n\s*/g, " ").trim()).join("\n"),
+      },
+    };
+  }
   return {
     hookSpecificOutput: {
       hookEventName: "SessionStart",
-      additionalContext: buildAdditionalContext(sessionId, instructions),
+      additionalContext: buildAdditionalContext(instructions),
     },
   };
 }

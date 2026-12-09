@@ -35,6 +35,20 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "workbench__workbench_(status|claim_desktop|release|queue|cancel)$",
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/inject-session.mjs"],
+            "timeoutMs": 5000,
+            "onError": "allow"
+          }
+        ]
+      }
     ]
   }
 }
