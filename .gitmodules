@@ -1,0 +1,3 @@
+[submodule "plugins/private/zcode-workbench-bridge"]
+	path = plugins/private/zcode-workbench-bridge
+	url = https://github.com/Momojie-S/zcode-workbench-bridge.git

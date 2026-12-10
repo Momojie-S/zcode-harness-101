@@ -8,7 +8,7 @@
 zcode-harness-101/
 ├── plugins/                 # 插件合集：本地开发用普通目录（发布时再拆独立仓）
 │   ├── marketplace.json     # 本地开发市场目录（首个插件落地时建）
-│   ├── private/             # 私有插件（不发布，环境钉死本机）
+│   ├── private/             # 私有插件（不发布，环境钉死本机）——只能是子模块，见 §2.1
 │   └── third-party/         # 三方插件（他人源码，参考/收录）
 ├── docs/
 │   ├── official-usage/      # ZCode 官方功能使用说明（活文档）
@@ -29,6 +29,8 @@ zcode-harness-101/
 ZCode 插件 = 一个目录 + `.zcode-plugin/plugin.json` 清单（兼容识别 `.claude-plugin/`）。清单必填 `name`（`^[a-z0-9][a-z0-9._-]{0,127}$`），可选组件字段：`skills` / `commands`（指向目录）、`hooks`（指向 `hooks/hooks.json`）、`mcpServers`（内联或文件）、`agents`。组件路径不得逃出插件根；钩子命令与 MCP 参数用 `${CLAUDE_PLUGIN_ROOT}` 引用运行时插件目录（不许猜 cache 安装路径），MCP 的 `cwd` 可用 `${ZCODE_PROJECT_DIR}` 指工作区。
 
 命名：自研插件统一 `zcode-` 前缀（如 `zcode-workspace-env`），插件名 = 目录名 = 清单 name。
+
+**私有插件只能是子模块，不能是普通文件夹**：本仓是公开仓，直接放在仓里的文件夹一推送就公开。做法是源码放它自己的私有仓（`Momojie-S/<插件名>`），在 `plugins/private/<插件名>` 以子模块挂进来——路径不变，本地市场清单的 `source` 照旧。2026-12-10 踩过：`zcode-workbench-bridge` 整份源码被当成普通文件夹推到了公开仓（历史按人类老莫的决定不改写）。往本仓提交前先看 `git status` 里 `plugins/private/` 下有没有新出现的普通文件夹，再对照 `git ls-files -s plugins | awk '$1=="160000"'` 里的子模块清单。
 
 ### 2.2 hooks（当前主力组件）
 
@@ -68,4 +70,4 @@ ZCode 插件 = 一个目录 + `.zcode-plugin/plugin.json` 清单（兼容识别 
 
 ## 4. git 纪律
 
-沿用全局指令的 git/gh 规范（双账户、commit 信息精简、并行期逐文件点名 add、commit 前核对 staged 集合）。本仓归属 **Momojie-S**（2026-11-16 定）：local git 身份 `Momojie-S <momojie-s@outlook.com>`，GH_TOKEN 已写入本仓 `.env`（从 momojie-home 的 `.env` 经 gh API 验证身份后复制）。已建公开仓 https://github.com/Momojie-S/zcode-harness-101 ，remote `origin` 走 `github-momojie` host（SSH push/pull，与 gh token 无关）；建仓前已按 §2.4 做过全历史敏感扫描（通过）。
+沿用全局指令的 git/gh 规范（双账户、commit 信息精简、并行期逐文件点名 add、commit 前核对 staged 集合）。推送前除敏感扫描外，还要确认 `plugins/private/` 下没有以普通文件夹形式存在的插件（§2.1）。本仓归属**Momojie-S**（2026-11-16 定）：local git 身份 `Momojie-S <momojie-s@outlook.com>`，GH_TOKEN 已写入本仓 `.env`（从 momojie-home 的 `.env` 经 gh API 验证身份后复制）。已建公开仓 https://github.com/Momojie-S/zcode-harness-101 ，remote `origin` 走 `github-momojie` host（SSH push/pull，与 gh token 无关）；建仓前已按 §2.4 做过全历史敏感扫描（通过）。
