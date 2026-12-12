@@ -34,7 +34,7 @@
     {
       "name": "zcode-workbench-bridge",
       "source": "./private/zcode-workbench-bridge",
-      "version": "0.2.9",
+      "version": "0.3.0",
       "description": "Bridge ZCode desktop sessions to the local unified workbench hub: report busy/idle via hooks, pull pending notices at session start, and provide the workbench tools from inside the plugin.",
       "displayName": "ZCode workbench bridge",
       "displayName_i18n": { "zh-CN": "ZCode 统一工作台桥接" },
